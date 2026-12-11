@@ -1,6 +1,15 @@
 packages:
+  # Common
   - !include ../common.yaml
   - !include ../common-esp32.yaml
+  - !include ../debug.yaml
+  - !include ../debug-esp32.yaml
+  - !include ../logger.yaml
+  # Wifi
+  - !include ../api.yaml
+  - !include ../wifi.yaml
+  - !include ../wifi-esp.yaml
+  - !include ../wifi-esp32.yaml
 
 esphome:
   on_boot:

@@ -1,0 +1,8 @@
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: ${api_encryption_key}
+
+ota:
+  - platform: esphome
+    encryption:

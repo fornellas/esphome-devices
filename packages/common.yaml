@@ -1,7 +1,6 @@
 packages:
   - !include debug.yaml
   - !include logger.yaml
-  - !include wifi.yaml
 
 binary_sensor:
   - platform: status
@@ -45,12 +44,3 @@ factory_reset:
   max_delay: 10s
 
 safe_mode:
-
-api:
-  reboot_timeout: 0s
-  encryption:
-    key: ${api_encryption_key}
-
-ota:
-  - platform: esphome
-    encryption:

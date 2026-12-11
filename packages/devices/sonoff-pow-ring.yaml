@@ -7,9 +7,19 @@ substitutions:
   cse7761_energy_2_internal: true
 
 packages:
+  # Common
   - !include ../common.yaml
   - !include ../common-esp32.yaml
+  - !include ../debug-esp32.yaml
+  - !include ../logger.yaml
+  # Wifi
+  - !include ../api.yaml
+  - !include ../wifi.yaml
+  - !include ../wifi-esp.yaml
+  - !include ../wifi-esp32.yaml
+  # Status LED
   - !include ../wifi-status-led.yaml
+  # Sensors
   - !include ../sensors/cse7761.yaml
 
 esphome:

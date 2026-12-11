@@ -1,9 +1,20 @@
 substitutions:
   api_encryption_key: !secret word-clock_api_encryption_key
   bh1750_address: 0x23
+
 packages:
-  - !include packages/common.yaml
+  # Common
+  - !include ../common.yaml
+  - !include ../common-esp32.yaml
+  - !include ../debug-esp32.yaml
+  # Wifi
+  - !include ../api.yaml
+  - !include ../wifi.yaml
+  - !include ../wifi-esp.yaml
+  - !include ../wifi-esp32.yaml
+  # Sensors
   - !include packages/sensors/bh1750.yaml
+
 esphome:
   name: "word-clock"
   friendly_name: "Word Clock"

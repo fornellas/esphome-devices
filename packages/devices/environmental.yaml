@@ -6,8 +6,18 @@ substitutions:
   sht3xd_model: "SHT31"
 
 packages:
+  # Common
   - !include ../common.yaml
   - !include ../common-esp32.yaml
+  - !include ../debug.yaml
+  - !include ../debug-esp32.yaml
+  - !include ../logger.yaml
+  # Wifi
+  - !include ../api.yaml
+  - !include ../wifi.yaml
+  - !include ../wifi-esp.yaml
+  - !include ../wifi-esp32.yaml
+  # Sensors
   - !include ../sensors/sht3xd.yaml
   - !include ../sensors/pmsx003.yaml
 

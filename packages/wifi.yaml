@@ -1,3 +1,12 @@
+wifi:
+  id: wifi_component
+  reboot_timeout: 5min
+  power_save_mode: none
+  ap:
+    ap_timeout: 0s
+
+captive_portal:
+
 sensor:
   - platform: wifi_signal
     name: "WiFi: Signal"
@@ -35,12 +44,3 @@ text_sensor:
     power_save_mode:
       name: "WiFi: Power Save Mode"
       disabled_by_default: true
-
-wifi:
-  id: wifi_component
-  reboot_timeout: 5min
-  power_save_mode: none
-  ap:
-    ap_timeout: 0s
-
-captive_portal:

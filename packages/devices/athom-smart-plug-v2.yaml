@@ -1,6 +1,13 @@
 packages:
+  # Common
   - !include ../common.yaml
-  - !include ../common-esp8266.yaml
+  - !include ../debug.yaml
+  - !include ../logger.yaml
+  # Wifi
+  - !include ../api.yaml
+  - !include ../wifi.yaml
+  - !include ../wifi-esp.yaml
+  # Sensors
   - !include ../sensors/cse7766.yaml
 
 esphome:

@@ -1,6 +1,13 @@
 packages:
+  # Common
   - !include ../common.yaml
   - !include ../common-bk72xx.yaml
+  - !include ../debug.yaml
+  - !include ../debug-bk72xx.yaml
+  - !include ../logger.yaml
+  # Wifi
+  - !include ../api.yaml
+  - !include ../wifi.yaml
 
 esphome:
   on_boot:
