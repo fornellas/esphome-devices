@@ -6,3 +6,7 @@ api:
 ota:
   - platform: esphome
     encryption:
+
+binary_sensor:
+  - platform: status
+    name: "Status"
