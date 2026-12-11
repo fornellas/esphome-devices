@@ -42,3 +42,5 @@ wifi:
   power_save_mode: none
   ap:
     ap_timeout: 0s
+
+captive_portal:
