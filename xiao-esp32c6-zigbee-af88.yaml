@@ -1,0 +1,6 @@
+packages:
+  - !include packages/devices/xiao-esp32c6-zigbee.yaml
+
+esphome:
+  name: xiao-esp32c6-zigbee-af88
+  friendly_name: "XIAO ESP32C6 Zigbee af88"

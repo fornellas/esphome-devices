@@ -1,0 +1,56 @@
+packages:
+  # Common
+  - !include ../common.yaml
+  - !include ../common-esp32.yaml
+  - !include ../debug.yaml
+  - !include ../debug-esp32.yaml
+  - !include ../logger.yaml
+
+esp32:
+  board: seeed_xiao_esp32c6
+  variant: esp32c6
+
+switch:
+  - platform: gpio
+    id: rf_switch_enable
+    pin:
+      number: GPIO3
+      inverted: true
+    restore_mode: ALWAYS_ON
+    internal: true
+
+  - platform: gpio
+    name: "External Antenna"
+    pin: GPIO14
+    restore_mode: RESTORE_DEFAULT_ON
+
+status_led:
+  pin:
+    number: GPIO15
+    inverted: true
+    ignore_strapping_warning: true
+
+binary_sensor:
+  - platform: gpio
+    id: boot_button
+    pin:
+      number: GPIO9
+      inverted: true
+      mode: INPUT_PULLUP
+      ignore_strapping_warning: true
+    on_click:
+      min_length: 5s
+      max_length: 30s
+      then:
+        - logger.log: "BOOT button held, Zigbee factory reset"
+        - zigbee.factory_reset
+
+zigbee:
+  router: true
+  power_source: MAINS_SINGLE_PHASE
+  # on_start:
+  on_join:
+    then:
+      - logger.log:
+          format: "%s network."
+          args: ['x ? "Joined" : "Rejoined"']
