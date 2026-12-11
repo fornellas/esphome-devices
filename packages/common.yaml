@@ -1,7 +1,3 @@
-packages:
-  - !include debug.yaml
-  - !include logger.yaml
-
 binary_sensor:
   - platform: status
     name: "Status"

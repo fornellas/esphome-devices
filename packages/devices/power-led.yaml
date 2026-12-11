@@ -2,6 +2,7 @@ packages:
   # Common
   - !include ../common.yaml
   - !include ../common-esp32.yaml
+  - !include ../debug.yaml
   - !include ../debug-esp32.yaml
   - !include ../logger.yaml
   # Wifi
