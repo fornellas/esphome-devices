@@ -18,17 +18,17 @@ switch:
     #   name: "C1: Master status: Cooling enable"
     #   restore_mode: RESTORE_DEFAULT_OFF
     # §5.3.1 Class 1, ID 0 HB bit 3: OTC active [ OTC not active, OTC is active ]
-    control_and_status_information_master_status_otc_active:
-      name: "C1: Master status: OTC active"
-      restore_mode: RESTORE_DEFAULT_OFF
+    # control_and_status_information_master_status_otc_active:
+    #   name: "C1: Master status: OTC active"
+    #   restore_mode: RESTORE_DEFAULT_OFF
     # §5.3.1 Class 1, ID 0 HB bit 4: CH2 enable [ CH2 is disabled, CH2 is enabled ]
     # control_and_status_information_master_status_ch2_enable:
     #   name: "C1: Master status: CH2 enable"
     #   restore_mode: RESTORE_DEFAULT_OFF
     # §5.3.1 Class 1, ID 0 HB bit 5: Summer/winter mode [ winter mode active, summer mode active ]
-    control_and_status_information_master_status_summer_winter_mode:
-      name: "C1: Master status: Summer-winter mode"
-      restore_mode: RESTORE_DEFAULT_OFF
+    # control_and_status_information_master_status_summer_winter_mode:
+    #   name: "C1: Master status: Summer-winter mode"
+    #   restore_mode: RESTORE_DEFAULT_OFF
     # §5.3.1 Class 1, ID 0 HB bit 6: DHW blocking [ DHW unblocked, DHW blocked ]
     control_and_status_information_master_status_dhw_blocking:
       name: "C1: Master status: DHW blocking"
