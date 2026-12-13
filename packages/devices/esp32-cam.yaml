@@ -17,7 +17,7 @@ packages:
 # head of the PR, refreshed once a day: pin it with github://fornellas/esphome@<commit> once it is
 # stable, and drop this block when the PR is merged and released.
 external_components:
-  - source: github://pr#22685
+  - source: github://fornellas/esphome@fe3b743b2e3e402b04af8129089aa9a67c2faad5
     components: [esp32_camera]
 
 esphome:
