@@ -43,7 +43,7 @@ opentherm42:
   # real value, for no obvious reason. This tolerates that many consecutive invalid responses to the same
   # reading before actually marking its entity Unknown, instead of flipping back and forth. 0 (the
   # default) marks it Unknown on the very first invalid response.
-  max_data_invalid: 5
+  max_data_invalid: 8
   # Selects how this device talks to the boiler on the wire:
   #   esp32_rmt (the default on ESP32 boards that have it): uses a dedicated hardware peripheral, which
   #     avoids interference from other components that briefly disable interrupts (e.g. Dallas
