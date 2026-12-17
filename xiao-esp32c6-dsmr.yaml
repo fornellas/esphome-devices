@@ -425,6 +425,8 @@ text_sensor:
     #   name: "DSMR Version Belgium"
     timestamp:
       name: "Telegram Timestamp"
+      filters:
+        throttle: 1min
     # equipment_id:
     #   name: "Electric Meter Equipment ID"
 
