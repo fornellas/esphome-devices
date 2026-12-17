@@ -68,24 +68,34 @@ sensor:
     #   name: "Energy Produced Tariff 4"
     total_imported_energy:
       name: "Reactive Energy Imported (Total)"
+      device_class: reactive_energy
     # reactive_energy_delivered_tariff1:
     #   name: "Reactive Energy Imported Tariff 1"
+    #   device_class: reactive_energy
     # reactive_energy_delivered_tariff2:
     #   name: "Reactive Energy Imported Tariff 2"
+    #   device_class: reactive_energy
     # reactive_energy_delivered_tariff3:
     #   name: "Reactive Energy Imported Tariff 3"
+    #   device_class: reactive_energy
     # reactive_energy_delivered_tariff4:
     #   name: "Reactive Energy Imported Tariff 4"
+    #   device_class: reactive_energy
     total_exported_energy:
       name: "Reactive Energy Exported (Total)"
+      device_class: reactive_energy
     # reactive_energy_returned_tariff1:
     #   name: "Reactive Energy Exported Tariff 1"
+    #   device_class: reactive_energy
     # reactive_energy_returned_tariff2:
     #   name: "Reactive Energy Exported Tariff 2"
+    #   device_class: reactive_energy
     # reactive_energy_returned_tariff3:
     #   name: "Reactive Energy Exported Tariff 3"
+    #   device_class: reactive_energy
     # reactive_energy_returned_tariff4:
     #   name: "Reactive Energy Exported Tariff 4"
+    #   device_class: reactive_energy
     # Channel 1-1 fields (CH), sent by meters such as the Iskraemeco AM550 used by Swiss grid operators
     # energy_delivered_ch:
     #   name: "Energy Consumed (CH)"
@@ -101,32 +111,46 @@ sensor:
     #   name: "Energy Produced Tariff 2 (CH)"
     # total_imported_energy_ch:
     #   name: "Reactive Energy Imported (CH)"
+    #   device_class: reactive_energy
     # total_exported_energy_ch:
     #   name: "Reactive Energy Exported (CH)"
+    #   device_class: reactive_energy
     # reactive_energy_q1_ch:
     #   name: "Reactive Energy Q1 +Ri (CH)"
+    #   device_class: reactive_energy
     # reactive_energy_q1_tariff1_ch:
     #   name: "Reactive Energy Q1 +Ri Tariff 1 (CH)"
+    #   device_class: reactive_energy
     # reactive_energy_q1_tariff2_ch:
     #   name: "Reactive Energy Q1 +Ri Tariff 2 (CH)"
+    #   device_class: reactive_energy
     # reactive_energy_q2_ch:
     #   name: "Reactive Energy Q2 +Rc (CH)"
+    #   device_class: reactive_energy
     # reactive_energy_q2_tariff1_ch:
     #   name: "Reactive Energy Q2 +Rc Tariff 1 (CH)"
+    #   device_class: reactive_energy
     # reactive_energy_q2_tariff2_ch:
     #   name: "Reactive Energy Q2 +Rc Tariff 2 (CH)"
+    #   device_class: reactive_energy
     # reactive_energy_q3_ch:
     #   name: "Reactive Energy Q3 -Ri (CH)"
+    #   device_class: reactive_energy
     # reactive_energy_q3_tariff1_ch:
     #   name: "Reactive Energy Q3 -Ri Tariff 1 (CH)"
+    #   device_class: reactive_energy
     # reactive_energy_q3_tariff2_ch:
     #   name: "Reactive Energy Q3 -Ri Tariff 2 (CH)"
+    #   device_class: reactive_energy
     # reactive_energy_q4_ch:
     #   name: "Reactive Energy Q4 -Rc (CH)"
+    #   device_class: reactive_energy
     # reactive_energy_q4_tariff1_ch:
     #   name: "Reactive Energy Q4 -Rc Tariff 1 (CH)"
+    #   device_class: reactive_energy
     # reactive_energy_q4_tariff2_ch:
     #   name: "Reactive Energy Q4 -Rc Tariff 2 (CH)"
+    #   device_class: reactive_energy
     # energy_delivered_tariff1_il:
     #   name: "Energy Consumed Tariff 1 (IL)"
     # energy_delivered_tariff2_il:
