@@ -23,12 +23,6 @@ esp32:
   variant: esp32c6
   cpu_frequency: 80MHZ
 
-status_led:
-  pin:
-    number: GPIO15
-    inverted: true
-    ignore_strapping_warning: true
-
 uart:
   rx_pin:
     number: GPIO17
