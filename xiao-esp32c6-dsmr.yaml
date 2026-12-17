@@ -1,0 +1,472 @@
+substitutions:
+  api_encryption_key: !secret xiao-esp32c6-dsmr_api_encryption_key
+
+packages:
+  # Common
+  - !include packages/common.yaml
+  - !include packages/common-esp32.yaml
+  - !include packages/debug.yaml
+  - !include packages/debug-esp32.yaml
+  - !include packages/logger.yaml
+  # Wifi
+  - !include packages/api.yaml
+  - !include packages/wifi.yaml
+  - !include packages/wifi-esp.yaml
+  - !include packages/wifi-esp32.yaml
+
+esphome:
+  name: xiao-esp32c6-dsmr
+  friendly_name: "XIAO ESP32C6 DSMR"
+
+esp32:
+  board: seeed_xiao_esp32c6
+  variant: esp32c6
+  cpu_frequency: 80MHZ
+
+status_led:
+  pin:
+    number: GPIO15
+    inverted: true
+    ignore_strapping_warning: true
+
+uart:
+  rx_pin:
+    number: GPIO17
+    inverted: true
+    mode:
+      input: true
+      pullup: true
+  baud_rate: 115200
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+  rx_buffer_size: 3000
+
+dsmr:
+  max_telegram_length: 3000
+  receive_timeout: 500ms
+  crc_check: true
+
+sensor:
+  - platform: dsmr
+
+    energy_delivered_lux:
+      name: "Energy Consumed Luxembourg"
+    energy_delivered_tariff1:
+      name: "Energy Consumed Tariff 1"
+    energy_delivered_tariff2:
+      name: "Energy Consumed Tariff 2"
+    energy_delivered_tariff3:
+      name: "Energy Consumed Tariff 3"
+    # energy_delivered_tariff4:
+    #   name: "Energy Consumed Tariff 4"
+    energy_returned_lux:
+      name: "Energy Produced Luxembourg"
+    # energy_returned_tariff1:
+    #   name: "Energy Produced Tariff 1"
+    # energy_returned_tariff2:
+    #   name: "Energy Produced Tariff 2"
+    # energy_returned_tariff3:
+    #   name: "Energy Produced Tariff 3"
+    # energy_returned_tariff4:
+    #   name: "Energy Produced Tariff 4"
+
+    total_imported_energy:
+      name: "Reactive Energy Imported (Total)"
+    # reactive_energy_delivered_tariff1:
+    #   name: "Reactive Energy Imported Tariff 1"
+    # reactive_energy_delivered_tariff2:
+    #   name: "Reactive Energy Imported Tariff 2"
+    # reactive_energy_delivered_tariff3:
+    #   name: "Reactive Energy Imported Tariff 3"
+    # reactive_energy_delivered_tariff4:
+    #   name: "Reactive Energy Imported Tariff 4"
+
+    total_exported_energy:
+      name: "Reactive Energy Exported (Total)"
+    # reactive_energy_returned_tariff1:
+    #   name: "Reactive Energy Exported Tariff 1"
+    # reactive_energy_returned_tariff2:
+    #   name: "Reactive Energy Exported Tariff 2"
+    # reactive_energy_returned_tariff3:
+    #   name: "Reactive Energy Exported Tariff 3"
+    # reactive_energy_returned_tariff4:
+    #   name: "Reactive Energy Exported Tariff 4"
+
+    # Channel 1-1 fields (CH), sent by meters such as the Iskraemeco AM550 used by Swiss grid operators
+    # energy_delivered_ch:
+    #   name: "Energy Consumed (CH)"
+    # energy_delivered_tariff1_ch:
+    #   name: "Energy Consumed Tariff 1 (CH)"
+    # energy_delivered_tariff2_ch:
+    #   name: "Energy Consumed Tariff 2 (CH)"
+    # energy_returned_ch:
+    #   name: "Energy Produced (CH)"
+    # energy_returned_tariff1_ch:
+    #   name: "Energy Produced Tariff 1 (CH)"
+    # energy_returned_tariff2_ch:
+    #   name: "Energy Produced Tariff 2 (CH)"
+
+    # total_imported_energy_ch:
+    #   name: "Reactive Energy Imported (CH)"
+    # total_exported_energy_ch:
+    #   name: "Reactive Energy Exported (CH)"
+    # reactive_energy_q1_ch:
+    #   name: "Reactive Energy Q1 +Ri (CH)"
+    # reactive_energy_q1_tariff1_ch:
+    #   name: "Reactive Energy Q1 +Ri Tariff 1 (CH)"
+    # reactive_energy_q1_tariff2_ch:
+    #   name: "Reactive Energy Q1 +Ri Tariff 2 (CH)"
+    # reactive_energy_q2_ch:
+    #   name: "Reactive Energy Q2 +Rc (CH)"
+    # reactive_energy_q2_tariff1_ch:
+    #   name: "Reactive Energy Q2 +Rc Tariff 1 (CH)"
+    # reactive_energy_q2_tariff2_ch:
+    #   name: "Reactive Energy Q2 +Rc Tariff 2 (CH)"
+    # reactive_energy_q3_ch:
+    #   name: "Reactive Energy Q3 -Ri (CH)"
+    # reactive_energy_q3_tariff1_ch:
+    #   name: "Reactive Energy Q3 -Ri Tariff 1 (CH)"
+    # reactive_energy_q3_tariff2_ch:
+    #   name: "Reactive Energy Q3 -Ri Tariff 2 (CH)"
+    # reactive_energy_q4_ch:
+    #   name: "Reactive Energy Q4 -Rc (CH)"
+    # reactive_energy_q4_tariff1_ch:
+    #   name: "Reactive Energy Q4 -Rc Tariff 1 (CH)"
+    # reactive_energy_q4_tariff2_ch:
+    #   name: "Reactive Energy Q4 -Rc Tariff 2 (CH)"
+
+    # energy_delivered_tariff1_il:
+    #   name: "Energy Consumed Tariff 1 (IL)"
+    # energy_delivered_tariff2_il:
+    #   name: "Energy Consumed Tariff 2 (IL)"
+    # energy_delivered_tariff3_il:
+    #   name: "Energy Consumed Tariff 3 (IL)"
+    # energy_returned_tariff1_il:
+    #   name: "Energy Produced Tariff 1 (IL)"
+    # energy_returned_tariff2_il:
+    #   name: "Energy Produced Tariff 2 (IL)"
+    # energy_returned_tariff3_il:
+    #   name: "Energy Produced Tariff 3 (IL)"
+
+    power_delivered:
+      name: "Power Consumed"
+    power_returned:
+      name: "Power Produced"
+
+    reactive_power_delivered:
+      name: "Reactive Power Imported"
+    reactive_power_returned:
+      name: "Reactive Power Exported"
+
+    # power_delivered_ch:
+    #   name: "Power Consumed (CH)"
+    # power_returned_ch:
+    #   name: "Power Produced (CH)"
+
+    # power_delivered_l1_ch:
+    #   name: "Power Consumed Phase 1 (CH)"
+    # power_delivered_l2_ch:
+    #   name: "Power Consumed Phase 2 (CH)"
+    # power_delivered_l3_ch:
+    #   name: "Power Consumed Phase 3 (CH)"
+    # power_returned_l1_ch:
+    #   name: "Power Produced Phase 1 (CH)"
+    # power_returned_l2_ch:
+    #   name: "Power Produced Phase 2 (CH)"
+    # power_returned_l3_ch:
+    #   name: "Power Produced Phase 3 (CH)"
+
+    # reactive_power_delivered_l1_ch:
+    #   name: "Reactive Power Imported L1 (CH)"
+    # reactive_power_delivered_l2_ch:
+    #   name: "Reactive Power Imported L2 (CH)"
+    # reactive_power_delivered_l3_ch:
+    #   name: "Reactive Power Imported L3 (CH)"
+    # reactive_power_returned_l1_ch:
+    #   name: "Reactive Power Exported L1 (CH)"
+    # reactive_power_returned_l2_ch:
+    #   name: "Reactive Power Exported L2 (CH)"
+    # reactive_power_returned_l3_ch:
+    #   name: "Reactive Power Exported L3 (CH)"
+
+    # maximum_power_delivered_ch:
+    #   name: "Maximum Power Consumed (CH)"
+    # maximum_power_returned_ch:
+    #   name: "Maximum Power Produced (CH)"
+
+    # electricity_threshold:
+    #   name: "Electricity Threshold"
+    electricity_failures:
+      name: "Electricity Failures"
+    # electricity_long_failures:
+    #   name: "Long Electricity Failures"
+
+    electricity_sags_l1:
+      name: "Voltage Sags L1"
+    # voltage_sag_time_l1:
+    #   name: "Voltage Sag Time L1"
+    # voltage_sag_l1:
+    #   name: "Voltage Sag L1"
+
+    # electricity_sags_l2:
+    #   name: "Voltage Sags L2"
+    # voltage_sag_time_l2:
+    #   name: "Voltage Sag Time L2"
+    # voltage_sag_l2:
+    #   name: "Voltage Sag L2"
+
+    # electricity_sags_l3:
+    #   name: "Voltage Sags L3"
+    # voltage_sag_time_l3:
+    #   name: "Voltage Sag Time L3"
+    # voltage_sag_l3:
+    #   name: "Voltage Sag L3"
+
+    electricity_swells_l1:
+      name: "Voltage Swells L1"
+    # voltage_swell_time_l1:
+    #   name: "Voltage Swell Time L1"
+    # voltage_swell_l1:
+    #   name: "Voltage Swell L1"
+
+    # electricity_swells_l2:
+    #   name: "Voltage Swells L2"
+    # voltage_swell_time_l2:
+    #   name: "Voltage Swell Time L2"
+    # voltage_swell_l2:
+    #   name: "Voltage Swell L2"
+
+    # electricity_swells_l3:
+    #   name: "Voltage Swells L3"
+    # voltage_swell_time_l3:
+    #   name: "Voltage Swell Time L3"
+    # voltage_swell_l3:
+    #   name: "Voltage Swell L3"
+
+    # voltage_l1:
+    #   name: "Voltage Phase 1"
+    # voltage_avg_l1:
+    #   name: "Voltage Avg Phase 1"
+    # voltage_l2:
+    #   name: "Voltage Phase 2"
+    # voltage_avg_l2:
+    #   name: "Voltage Avg Phase 2"
+    # voltage_l3:
+    #   name: "Voltage Phase 3"
+    # voltage_avg_l3:
+    #   name: "Voltage Avg Phase 3"
+
+    # voltage:
+    #   name: "Voltage (Overall)"
+    # frequency:
+    #   name: "Grid Frequency"
+    # abs_power:
+    #   name: "Absolute Active Instantaneous Power"
+
+    current_l1:
+      name: "Current Phase 1"
+    # current_fuse_l1:
+    #   name: "Current Fuse Phase 1"
+    # current_l2:
+    #   name: "Current Phase 2"
+    # current_fuse_l2:
+    #   name: "Current Fuse Phase 2"
+    # current_l3:
+    #   name: "Current Phase 3"
+    # current_fuse_l3:
+    #   name: "Current Fuse Phase 3"
+
+    power_delivered_l1:
+      name: "Power Consumed Phase 1"
+    # power_delivered_l2:
+    #   name: "Power Consumed Phase 2"
+    # power_delivered_l3:
+    #   name: "Power Consumed Phase 3"
+
+    power_returned_l1:
+      name: "Power Produced Phase 1"
+    # power_returned_l2:
+    #   name: "Power Produced Phase 2"
+    # power_returned_l3:
+    #   name: "Power Produced Phase 3"
+
+    # current:
+    #   name: "Current"
+    # current_n:
+    #   name: "Neutral Current"
+    # current_sum:
+    #   name: "Current Sum"
+
+    reactive_power_delivered_l1:
+      name: "Reactive Power Imported L1"
+    # reactive_power_delivered_l2:
+    #   name: "Reactive Power Imported L2"
+    # reactive_power_delivered_l3:
+    #   name: "Reactive Power Imported L3"
+    reactive_power_returned_l1:
+      name: "Reactive Power Exported L1"
+    # reactive_power_returned_l2:
+    #   name: "Reactive Power Exported L2"
+    # reactive_power_returned_l3:
+    #   name: "Reactive Power Exported L3"
+
+    # apparent_delivery_power:
+    #   name: "Apparent Power Delivered"
+    # apparent_delivery_power_l1:
+    #   name: "Apparent Power Delivered L1"
+    # apparent_delivery_power_l2:
+    #   name: "Apparent Power Delivered L2"
+    # apparent_delivery_power_l3:
+    #   name: "Apparent Power Delivered L3"
+
+    # apparent_return_power:
+    #   name: "Apparent Power Returned"
+    # apparent_return_power_l1:
+    #   name: "Apparent Power Returned L1"
+    # apparent_return_power_l2:
+    #   name: "Apparent Power Returned L2"
+    # apparent_return_power_l3:
+    #   name: "Apparent Power Returned L3"
+
+    # active_demand_power:
+    #   name: "Active Demand (Avg3 Plus)"
+    # active_demand_net:
+    #   name: "Active Demand (Avg3 Net)"
+    # active_demand_abs:
+    #   name: "Active Demand (Avg3 Absolute)"
+
+    # gas_device_type:
+    #   name: "Gas Device Type"
+    # gas_valve_position:
+    #   name: "Gas Valve Position"
+    # gas_delivered:
+    #   name: "Gas Consumed"
+    # gas_delivered_gj:
+    #   name: "Gas Consumed (GJ)"
+    # gas_delivered_be:
+    #   name: "Gas Consumed Belgium"
+
+    # thermal_device_type:
+    #   name: "Thermal Device Type"
+    # thermal_valve_position:
+    #   name: "Thermal Valve Position"
+    # thermal_delivered:
+    #   name: "Thermal Energy Consumed"
+
+    # water_device_type:
+    #   name: "Water Device Type"
+    # water_valve_position:
+    #   name: "Water Valve Position"
+    # water_delivered:
+    #   name: "Water Consumed"
+
+    # sub_device_type:
+    #   name: "Submeter Device Type"
+    # sub_valve_position:
+    #   name: "Submeter Valve Position"
+    # sub_delivered:
+    #   name: "Submeter Volume"
+
+    # active_energy_import_current_average_demand:
+    #   name: "Current Average Quarterly Demand for Peak Tariff Belgium"
+    # active_energy_export_current_average_demand:
+    #   name: "Avg Export Demand (Active)"
+    # reactive_energy_import_current_average_demand:
+    #   name: "Avg Import Demand (Reactive)"
+    # reactive_energy_export_current_average_demand:
+    #   name: "Avg Export Demand (Reactive)"
+    # apparent_energy_import_current_average_demand:
+    #   name: "Avg Import Demand (Apparent)"
+    # apparent_energy_export_current_average_demand:
+    #   name: "Avg Export Demand (Apparent)"
+    # active_energy_import_last_completed_demand:
+    #   name: "Last Completed Import Demand (Active)"
+    # active_energy_export_last_completed_demand:
+    #   name: "Last Completed Export Demand (Active)"
+    # reactive_energy_import_last_completed_demand:
+    #   name: "Last Completed Import Demand (Reactive)"
+    # reactive_energy_export_last_completed_demand:
+    #   name: "Last Completed Export Demand (Reactive)"
+    # apparent_energy_import_last_completed_demand:
+    #   name: "Last Completed Import Demand (Apparent)"
+    # apparent_energy_export_last_completed_demand:
+    #   name: "Last Completed Export Demand (Apparent)"
+
+    # active_energy_import_maximum_demand_running_month:
+    #   name: "Max Import Demand This Month (Active)"
+
+    # Don't use this sensor if you have an EON Hungary smart meter because it uses an incorrect format for that field.
+    # active_energy_import_maximum_demand_last_13_months:
+    #   name: "Average of Monthly Max Import (Active, 13 months)"
+
+    # power_factor:
+    #   name: "Power Factor"
+    # power_factor_l1:
+    #   name: "Power Factor L1"
+    # power_factor_l2:
+    #   name: "Power Factor L2"
+    # power_factor_l3:
+    #   name: "Power Factor L3"
+    # min_power_factor:
+    #   name: "Minimum Power Factor"
+
+    # period_3_for_instantaneous_values:
+    #   name: "Period 3 for Instantaneous Values"
+
+text_sensor:
+  - platform: dsmr
+
+    identification:
+      name: "DSMR Identification"
+    # p1_version:
+    #   name: "DSMR Version"
+    # p1_version_be:
+    #   name: "DSMR Version Belgium"
+    timestamp:
+      name: "Telegram Timestamp"
+    # equipment_id:
+    #   name: "Electric Meter Equipment ID"
+
+    # electricity_tariff_il:
+    #   name: "Electricity Tariff (IL)"
+    # electricity_failure_log_il:
+    #   name: "Electricity Failure Log (IL)"
+
+    # electricity_tariff:
+    #   name: "Electricity Tariff"
+    # electricity_failure_log:
+    #   name: "Electricity Failure Log"
+
+    electricity_switch_position:
+      name: "Electricity Switch Position"
+
+    # message_short:
+    #   name: "Message Short"
+    # message_long:
+    #   name: "Message Long"
+
+    # gas_equipment_id:
+    #   name: "Gas Equipment ID"
+    # gas_equipment_id_be:
+    #   name: "Gas Equipment ID Belgium"
+    # gas_delivered_text:
+    #   name: "Unformatted Gas Data"
+
+    # thermal_equipment_id:
+    #   name: "Thermal Equipment ID"
+
+    # water_equipment_id:
+    #   name: "Water Equipment ID"
+
+    # sub_equipment_id:
+    #   name: "Submeter Equipment ID"
+
+    # fw_core_version:
+    #   name: "Meter FW Core Version"
+    # fw_core_checksum:
+    #   name: "FW Core Checksum"
+    # fw_module_version:
+    #   name: "Meter FW Module Version"
+    # fw_module_checksum:
+    #   name: "FW Module Checksum"
