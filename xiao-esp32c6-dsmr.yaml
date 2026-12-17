@@ -23,6 +23,9 @@ esp32:
   variant: esp32c6
   cpu_frequency: 80MHZ
 
+wifi:
+  power_save_mode: light
+
 uart:
   rx_pin:
     number: GPIO17
