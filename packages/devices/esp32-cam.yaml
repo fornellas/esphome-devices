@@ -11,15 +11,6 @@ packages:
   - !include ../wifi-esp.yaml
   - !include ../wifi-esp32.yaml
 
-# esp32_camera from https://github.com/esphome/esphome/pull/22685, which lets a lambda change
-# jpeg_quality and resolution at runtime (set_jpeg_quality() / set_frame_size() followed by
-# update_camera_parameters()). It replaces the built-in esp32_camera component. "pr#" tracks the
-# head of the PR, refreshed once a day: pin it with github://fornellas/esphome@<commit> once it is
-# stable, and drop this block when the PR is merged and released.
-external_components:
-  - source: github://fornellas/esphome@fe3b743b2e3e402b04af8129089aa9a67c2faad5
-    components: [esp32_camera]
-
 esphome:
   on_boot:
     # Saved JPEG Quality / Resolution, applied before the camera starts. template number/select
