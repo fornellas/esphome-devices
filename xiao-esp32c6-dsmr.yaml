@@ -397,6 +397,49 @@ sensor:
     # period_3_for_instantaneous_values:
     #   name: "Period 3 for Instantaneous Values"
 
+  - platform: adc
+    pin: GPIO0
+    id: battery_voltage
+    name: "Battery Voltage"
+    entity_category: diagnostic
+    attenuation: 12db
+    samples: 16
+    update_interval: 15s
+    filters:
+      - multiply: 2.0
+
+
+  - platform: copy
+    source_id: battery_voltage
+    name: "Battery"
+    entity_category: diagnostic
+    unit_of_measurement: "%"
+    device_class: battery
+    accuracy_decimals: 0
+    filters:
+      - exponential_moving_average:
+          alpha: 0.2
+          send_every: 1
+
+      - calibrate_linear:
+          method: exact
+          datapoints:
+            - 3.00 -> 0
+            - 3.30 -> 4
+            - 3.40 -> 6
+            - 3.50 -> 10
+            - 3.60 -> 16
+            - 3.70 -> 30
+            - 3.80 -> 50
+            - 3.90 -> 68
+            - 4.00 -> 80
+            - 4.10 -> 91
+            - 4.20 -> 100
+
+      - clamp:
+          min_value: 0
+          max_value: 100
+
 text_sensor:
   - platform: dsmr
 
